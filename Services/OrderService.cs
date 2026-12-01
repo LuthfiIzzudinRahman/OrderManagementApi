@@ -78,8 +78,6 @@ public sealed class OrderService(AppDbContext db, ILogger<OrderService> logger) 
 
             if (existing is not null)
             {
-                await tx.RollbackAsync(ct);
-
                 if (existing.RequestHash != hash)
                     throw new OrderException(
                         "IDEMPOTENCY_KEY_REUSED",

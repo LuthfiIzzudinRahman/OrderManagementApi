@@ -19,10 +19,10 @@ public sealed class OrdersController(IOrderService orders) : ControllerBase
     [HttpGet("{id:guid}")]
     public async Task<ActionResult<OrderResponse>> GetById(Guid id, CancellationToken ct) => Ok(await orders.GetAsync(id, ct));
 
-    [HttpGet]
-    public async Task<ActionResult<PagedResponse<OrderResponse>>> List([FromQuery] string? status, [FromQuery] int? customerId,
-        [FromQuery] DateTime? from, [FromQuery] DateTime? to, [FromQuery] int page = 1, [FromQuery] int pageSize = 20, CancellationToken ct = default)
-        => Ok(await orders.ListAsync(status, customerId, from, to, page, pageSize, ct));
+    //[HttpGet]
+    //public async Task<ActionResult<PagedResponse<OrderResponse>>> List([FromQuery] string? status, [FromQuery] int? customerId,
+    //    [FromQuery] DateTime? from, [FromQuery] DateTime? to, [FromQuery] int page = 1, [FromQuery] int pageSize = 20, CancellationToken ct = default)
+    //    => Ok(await orders.ListAsync(status, customerId, from, to, page, pageSize, ct));
 
     [HttpPatch("{id:guid}/status")]
     public async Task<ActionResult<OrderResponse>> UpdateStatus(Guid id, [FromBody] UpdateOrderStatusRequest request, CancellationToken ct)
